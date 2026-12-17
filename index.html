@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسابقة القرآن الكريم — الجمعية الشرعية بالبيوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--brand:#0d4f3c;--brand-dark:#062a20;--brand-mid:#14705a;--brand-light:#e7efe9;
+  --accent:#9a7726;--gold:#c9a24b;--accent-soft:#f4ecd6;--bg:#f3f0e6;--surface:#fffdf8;--surface-alt:#f9f6ec;
+  --line:#e6dfcb;--line-strong:#d3c8a6;--txt:#1c2b26;--txt-soft:#42544d;--mut:#77837c;
+  --danger:#a3332c;--danger-soft:#f9e7e4;--warn:#8a6100;
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23c9a24b' stroke-opacity='.13'%3E%3Cpath d='M16 16h40v40H16zM36 8l28 28-28 28L8 36z'/%3E%3C/svg%3E");
+  --display:'Amiri','Traditional Arabic',serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.65}
+[hidden]{display:none!important}
+.app-loader,#login{display:flex;align-items:center;justify-content:center;text-align:center;
+  background:var(--star),radial-gradient(900px 600px at 50% 0,#14705a,var(--brand-dark))}
+.app-loader{position:fixed;inset:0;z-index:99999;transition:opacity .5s,visibility .5s}
+.app-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+#login{min-height:100vh;padding:24px}
+.loader-content{color:#fff}
+.loader-logo-wrap,.login-logo-wrap{width:132px;height:132px;position:relative;margin:0 auto 22px}
+.loader-ring,.login-logo-ring{position:absolute;inset:-6px;border:2px solid #c9a24b33;border-top-color:var(--gold);border-radius:50%;animation:spin 1.4s linear infinite}
+.loader-logo,.login-logo{width:100%;height:100%;border-radius:50%;background:#fff;padding:8px;object-fit:contain}
+.loader-title{font-family:var(--display);font-size:32px;font-weight:700}
+.loader-title span{color:var(--gold)}
+.loader-sub{font-size:13px;opacity:.75;margin:4px 0 22px}
+.loader-progress{width:220px;height:3px;background:#ffffff1c;border-radius:3px;margin:auto;overflow:hidden}
+.loader-bar{height:100%;width:40%;background:var(--gold);animation:bar 1.4s ease-in-out infinite}
+@keyframes bar{0%{transform:translateX(120%)}100%{transform:translateX(-300%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-credit{position:absolute;bottom:22px;left:0;right:0;font-size:11px;color:#ffffff70}
+.login-box{background:var(--surface);padding:34px 36px;border-radius:22px;max-width:430px;width:100%;border:2px solid var(--gold)}
+.login-box h1{margin:0 0 6px;font:700 26px var(--display);color:var(--brand)}
+.login-box .sub{color:var(--mut);font-size:13px}
+.login-msg{color:var(--danger);font-weight:700;background:var(--danger-soft);padding:10px 14px;border-radius:10px}
+.login-box button{background:var(--brand);color:#fff;border:0;padding:11px 28px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+#app{display:flex;min-height:100vh}
+nav{width:256px;flex-shrink:0;background:var(--star),linear-gradient(180deg,var(--brand),var(--brand-dark));
+  padding:22px 12px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow-y:auto;border-left:3px solid var(--gold)}
+nav .brand{color:#fff;text-align:center;padding:0 6px 18px;margin-bottom:10px;border-bottom:1px solid #c9a24b40}
+nav .brand b{display:block;font:700 22px/1.5 var(--display);margin-top:10px}
+nav .brand small{display:block;color:var(--gold);font-weight:600}
+nav .brand img{width:92px;height:92px;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 0 0 2px var(--gold),0 0 0 7px #c9a24b22}
+nav button{background:none;border:1px solid transparent;color:#cfded7;font:inherit;font-size:13.5px;font-weight:600;text-align:right;padding:10px 14px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:11px;transition:background .15s}
+nav button::before{content:"";width:8px;height:8px;border:1.5px solid var(--gold);transform:rotate(45deg);flex-shrink:0}
+nav button:hover{background:#ffffff0c;color:#fff}
+nav button.on{background:#c9a24b1f;border-color:#c9a24b59;color:#fff}
+nav button.on::before{background:var(--gold)}
+main{flex:1;padding:28px 32px;min-width:0;max-width:1450px}
+h2{margin:0 0 20px;font:700 30px/1.4 var(--display);color:var(--brand);display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--gold),transparent)}
+h3{color:var(--brand)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px #0d4f3c0a}
+.hero{background:var(--star),linear-gradient(120deg,var(--brand-dark),var(--brand));color:#fff;text-align:center;border:1px solid var(--gold);padding:26px 18px}
+.hero q{display:block;font:700 34px/1.7 var(--display);color:#f2dfa7;quotes:"﴿" "﴾"}
+.hero small{color:#ffffffa0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.grid .kpi{margin:0}.grid:has(.kpi){margin-bottom:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--txt-soft)}
+input,select,textarea{font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--txt);min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px #0d4f3c1f}
+input:disabled,select:disabled{background:var(--surface-alt);color:var(--mut)}
+textarea{resize:vertical}
+.btn{font:inherit;font-size:13.5px;font-weight:700;border:1px solid transparent;border-radius:10px;padding:9px 17px;cursor:pointer;background:var(--brand);color:#fff;transition:background .15s}
+.btn:hover{background:var(--brand-mid)}
+.btn.alt{background:var(--surface);color:var(--txt-soft);border-color:var(--line-strong)}
+.btn.alt:hover{background:var(--accent-soft)}
+.btn.red{background:var(--danger-soft);color:var(--danger)}
+.btn.red:hover{background:var(--danger);color:#fff}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.mt{margin-top:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right}
+th{background:var(--surface-alt);color:var(--brand);font-size:12.5px;white-space:nowrap}
+tbody tr:hover{background:var(--surface-alt)}
+td input[type=number]{width:78px;text-align:center}
+tr.dirty{background:var(--accent-soft)!important}
+.badge{display:inline-flex;padding:3px 11px;border-radius:99px;font-size:11.5px;font-weight:700;background:var(--brand-light);color:var(--brand)}
+.badge.off{background:#ece9df;color:var(--mut)}
+.code{display:inline-block;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:7px;letter-spacing:1.5px;font-variant-numeric:tabular-nums;direction:ltr}
+.kpi{position:relative;text-align:center;border-top:3px solid var(--gold)}
+.kpi b{display:block;font-size:34px;font-weight:800;color:var(--brand);line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.hint{font-size:12.5px;color:var(--mut);margin-top:10px}
+.warn{color:var(--warn);font-weight:600}.err{color:var(--danger);font-weight:600}
+.res{margin-top:16px;text-align:center;background:var(--accent-soft);border:1px solid var(--gold);border-radius:16px;padding:20px}
+.res h3{font:700 28px var(--display);margin:0}
+.res .big{font-size:52px;font-weight:900;color:var(--accent);line-height:1.3}
+#toast{position:fixed;bottom:24px;left:24px;max-width:420px;padding:13px 20px;border-radius:12px;color:#fff;z-index:20;white-space:pre-line;font-weight:600;box-shadow:0 10px 30px #0003}
+#busy{position:fixed;inset:0;background:#f3f0e6c4;display:grid;place-items:center;z-index:10;font-weight:700;color:var(--brand)}
+details.card summary{cursor:pointer;font-weight:700;color:var(--brand)}
+@media(max-width:860px){#app{display:block}nav{width:auto;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;border-left:0;border-bottom:3px solid var(--gold)}nav .brand{display:none}nav button{white-space:nowrap}main{padding:16px}h2{font-size:24px}.hero q{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ═══════ APP LOADER ═══════ -->
+<div id="appLoader" class="app-loader">
+  <div class="loader-content">
+    <div class="loader-logo-wrap">
+      <div class="loader-ring"></div>
+      <img id="loaderLogo" class="loader-logo" alt="الشعار">
+    </div>
+    <div class="loader-title">الجمعية الشرعية <span>•</span> فرع البيوم</div>
+    <div class="loader-sub">جاري تحميل نظام المسابقة... يرجى الانتظار</div>
+    <div class="loader-progress"><div class="loader-bar"></div></div>
+  </div>
+  <div class="loader-credit">نظام مسابقة القرآن الكريم — v4.0</div>
+</div>
+
+<!-- ═══════ LOGIN SCREEN ═══════ -->
+<div id="login" hidden>
+  <div class="login-box">
+    <div class="login-logo-wrap">
+      <div class="login-logo-ring"></div>
+      <img id="loginLogoImg" class="login-logo" alt="الشعار">
+    </div>
+    <h1 id="loginTitle">مسابقة القرآن الكريم</h1>
+    <p class="sub" id="loginSub">جارٍ تحميل البيانات...</p>
+    <p class="login-msg" id="loginMsg" hidden></p>
+    <button id="retry" hidden>إعادة المحاولة</button>
+  </div>
+</div>
+
+<!-- ═══════ APP ═══════ -->
+<div id="app" hidden>
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+
+<div id="busy" hidden>جارٍ التنفيذ...</div>
+<div id="toast" hidden></div>
+
+<script>
+/* ═══════ شعار الجمعية ═══════ */
+// استبدل القيمة دي بالـ Base64 الحقيقي (يبدأ بـ data:image/png;base64,...)
+// للحصول على Base64: افتح https://www.base64-image.de/ وارفع الصورة
+// أو استخدم رابط thumbnail المؤقت (يحتاج إنترنت):
+var LOGO_DATA_URI = 'https://drive.google.com/thumbnail?id=1ob5NjyjX2ji0OpwUuBznmxRblYWxX4Vl&sz=w400';
+
+/* ═══════ API ═══════ */
+var API_URL = 'https://script.google.com/macros/s/AKfycbzphTarZRdjKk88pRmryfs2Q4lAmJ54ZrD4YhGUf1jpzMXUZegRmLuSssXQEoJqceTx/exec';
+function server(fn, args, ok, fail){
+  fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({fn:fn, args:args}), redirect:'follow'})
+    .then(function(r){return r.text()})
+    .then(function(t){
+      try{return JSON.parse(t)}catch(_){
+        throw new Error('تعذر قراءة رد الخادم. تأكد من نشر الكود الخلفي بشكل صحيح');
+      }
+    }, function(){
+      throw new Error('تعذر الاتصال بالخادم. تحقق من الإنترنت');
+    })
+    .then(function(j){ if(!j.ok) throw new Error(j.error); return j.value; })
+    .then(ok, fail);
+}
+var APP_KEY = 'TUuZgptnbwJ_r_c7WA80xBmKust5AlAkg6agz-AwdwE';
+var D, token = '', page = 'dash', F = {level:'', q:'', scoreLevel:'', office:''};
+var edit = null, sticky = {levelId:'', teacher:''}, dirty = false;
+var PAGES = {
+  dash:    'لوحة المعلومات',
+  reg:     'تسجيل المتسابقين',
+  search:  'استعلام عن نتيجة',
+  list:    'سجل المتسابقين',
+  offices: 'المكاتب',
+  levels:  'المستويات',
+  judges:  'لجنة التحكيم',
+  scores:  'رصد الدرجات',
+  results: 'النتائج والترتيب',
+  settings:'الإعدادات'
+};
+var $ = function(s){return document.querySelector(s)};
+var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function digits(v){return String(v||'').replace(/[٠-٩]/g,function(d){
+  return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){
+  return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/٫/g,'.')}
+function norm(v){return String(v||'').replace(/[\u064B-\u0652\u0640]/g,'')
+  .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+  .replace(/\s+/g,' ').trim()}
+function toast(msg, bad){var t=$('#toast');t.textContent=msg;
+  t.style.background=bad?'#b3372f':'#0e5c47';t.hidden=false;
+  clearTimeout(t._t);t._t=setTimeout(function(){t.hidden=true},bad?6500:3200)}
+
+/* ═══════ LOADER & LOGIN ═══════ */
+function hideLoader(){
+  var l=$('#appLoader');
+  if(l){l.classList.add('hidden');setTimeout(function(){l.style.display='none'},600)}
+}
+function showLoader(){
+  var l=$('#appLoader');
+  if(l){l.style.display='flex';l.classList.remove('hidden')}
+}
+function setLoginLogo(url){
+  var src=url||LOGO_DATA_URI;
+  var img=$('#loginLogoImg');
+  if(img&&src){
+    img.onerror=function(){
+      var p=this.parentElement;
+      if(p)p.innerHTML='<span style="font-weight:900;color:var(--brand);font-size:22px">GS</span>';
+    };
+    img.src=src;
+  }
+  var lImg=$('#loaderLogo');
+  if(lImg&&src){
+    lImg.onerror=function(){
+      var p=this.parentElement;
+      if(p)p.innerHTML='<span style="font-weight:900;color:#fff;font-size:22px;display:grid;place-items:center;height:100%;border-radius:50%;background:var(--brand)">GS</span>';
+    };
+    lImg.src=src;
+  }
+}
+function showLogin(msg){
+  $('#login').hidden=false; $('#app').hidden=true;
+  $('#loginSub').hidden=false; $('#loginSub').textContent='جارٍ تحميل البيانات...';
+  $('#loginMsg').hidden=true; $('#loginMsg').textContent='';
+  $('#retry').hidden=true;
+  if(msg){
+    $('#loginSub').hidden=true;
+    $('#loginMsg').hidden=false; $('#loginMsg').textContent=msg;
+    $('#retry').hidden=false;
+  }
+}
+function connect(done){
+  setLoginLogo();
+  showLogin();
+  server('login',[APP_KEY],function(r){
+    hideLoader();
+    $('#login').hidden=true; $('#app').hidden=false;
+    token=r.token;
+    D=r.data;
+    if(D.settings && D.settings.logo) setLoginLogo(D.settings.logo);
+    render();
+    done&&done();
+  },function(x){
+    hideLoader();
+    showLogin(String(x.message||x));
+  });
+}
+function call(action, payload, ok, fail, retried){
+  $('#busy').hidden=false;
+  server('api',[token,action,payload],function(r){
+    $('#busy').hidden=true; D=r.data; ok&&ok(r.result);
+  },function(e){
+    $('#busy').hidden=true;
+    var m=String(e&&e.message||e);
+    if(m==='AUTH'&&!retried){ connect(function(){call(action,payload,ok,fail,true)}); return; }
+    if(fail&&fail(m)) return;
+    toast(m,true);
+  });
+}
+$('#retry').onclick=function(){connect()};
+connect();
+
+/* ═══════ HELPERS ═══════ */
+function level(id){return D.levels.filter(function(l){return l.id===id})[0]}
+function office(id){return D.offices.filter(function(o){return o.id===id})[0]}
+function sortedLevels(){return D.levels.slice().sort(function(a,b){return a.order-b.order})}
+function sortedOffices(){return D.offices.slice().sort(function(a,b){
+  return String(a.name).localeCompare(String(b.name),'ar')})}
+function inLevel(id){return D.contestants.filter(function(c){return c.levelId===id})
+  .sort(function(a,b){return a.seat-b.seat})}
+function scoreOf(id){return D.scores.filter(function(s){return s.id===id})[0]}
+function round(n){return Math.round(n*100)/100}
+function sum(a){return round(a.reduce(function(x,y){return x+Number(y)},0))}
+function maxOf(l){return sum(l.items.map(function(i){return i.max}))}
+function judgeNames(l){return l.judges.map(function(id){
+  var j=D.judges.filter(function(x){return x.id===id})[0];return j?j.name:''}).filter(String)}
+function birth(nid){
+  if(!/^[23]\d{13}$/.test(nid))return null;
+  var y=(nid[0]==='2'?1900:2000)+ +nid.substr(1,2),m=+nid.substr(3,2),d=+nid.substr(5,2);
+  var t=new Date(y,m-1,d);
+  if(t.getFullYear()!==y||t.getMonth()!==m-1||t.getDate()!==d||t>new Date())return null;
+  return {y:y,m:m,d:d,male:nid[12]%2===1};
+}
+function age(b){
+  var r=D.settings.refDate?D.settings.refDate.split('-').map(Number):
+    (function(n){return [n.getFullYear(),n.getMonth()+1,n.getDate()]})(new Date());
+  return r[0]-b.y-((r[1]<b.m||(r[1]===b.m&&r[2]<b.d))?1:0);
+}
+function options(list, sel, blank){
+  return (blank!==undefined?'<option value="">'+blank+'</option>':'')+
+    list.map(function(l){return '<option value="'+esc(l.id)+'"'+
+      (l.id===sel?' selected':'')+'>'+esc(l.name)+'</option>'}).join('')}
+function ranking(l){
+  var rows=inLevel(l.id).map(function(c){return {c:c,s:scoreOf(c.id)}})
+    .filter(function(x){return x.s&&x.s.absent!=='1'});
+  var t=Number(l.tieItem);
+  rows.forEach(function(x){x.total=sum(x.s.values);x.tie=t>=0?x.s.values[t]:0});
+  rows.sort(function(a,b){return b.total-a.total||b.tie-a.tie||a.c.seat-b.c.seat});
+  rows.forEach(function(x,i){var p=rows[i-1];
+    x.rank=(p&&p.total===x.total&&p.tie===x.tie)?p.rank:i+1});
+  rows.forEach(function(x){x.dup=rows.filter(function(y){return y.rank===x.rank}).length>1});
+  return rows;
+}
+
+function go(p){
+  if(dirty&&!confirm('توجد درجات لم تُحفظ. هل تريد الخروج دون حفظ؟'))return;
+  dirty=false; page=p; edit=null; render();
+}
+function render(){
+  var s=D.settings;
+  var logoSrc=s.logo||LOGO_DATA_URI;
+  $('#nav').innerHTML='<div class="brand">'+
+    (logoSrc?'<img src="'+esc(logoSrc)+'" alt="الشعار" '+
+      'onerror="this.style.display=\'none\'">':'')+
+    '<b>'+esc(s.name)+'</b><small>موسم '+esc(s.season)+'</small></div>'+
+    Object.keys(PAGES).map(function(k){
+      return '<button data-act="go" data-id="'+k+'" class="'+(k===page?'on':'')+'">'+
+        PAGES[k]+'</button>'}).join('');
+  $('#main').innerHTML='<h2>'+PAGES[page]+'</h2>'+V[page]();
+  if(page==='reg') nidInfo();
+}
+
+var V = {};
+
+/* ═══════ لوحة المعلومات ═══════ */
+V.dash=function(){
+  var done=D.scores.length, n=D.contestants.length;
+  var officesCount=D.offices.filter(function(o){return o.active==='1'}).length;
+  var external=D.contestants.filter(function(c){return !c.officeId}).length;
+  return '<div class="card hero"><q>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</q><small>سورة المزمل: 4</small></div><div class="grid">'+
+    [['إجمالي المتسابقين',n],
+     ['تم رصدهم أو تسجيل غيابهم',done],
+     ['المتبقي',n-done],
+     ['الغائبون',D.scores.filter(function(x){return x.absent==='1'}).length],
+     ['المكاتب النشطة',officesCount],
+     ['متسابقون خارجيون',external]]
+    .map(function(k){return '<div class="card kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join('')+
+    '</div>'+
+    '<div class="card scroll"><table><thead><tr><th>المستوى</th><th>المتسابقون</th><th>تم رصده</th><th>المتبقي</th><th>الحالة</th></tr></thead><tbody>'+
+    sortedLevels().map(function(l){
+      var cs=inLevel(l.id),d=cs.filter(function(c){return scoreOf(c.id)}).length;
+      return '<tr><td>'+esc(l.name)+'</td><td>'+cs.length+'</td><td>'+d+
+        '</td><td>'+(cs.length-d)+'</td><td><span class="badge'+
+        (l.approved==='1'?'':' off')+'">'+(l.approved==='1'?'معتمد':'قيد الإعداد')+
+        '</span></td></tr>';
+    }).join('')+
+    '</tbody></table>'+
+    (D.levels.length?'':'<p class="hint">ابدأ بإضافة أعضاء لجنة التحكيم، ثم أنشئ المستويات.</p>')+
+    '</div>';
+};
+
+/* ═══════ تسجيل المتسابقين ═══════ */
+V.reg=function(){
+  var c=edit||{name:'',nid:'',phone:'',teacher:sticky.teacher,
+    levelId:sticky.levelId,officeId:''};
+  var ls=sortedLevels().filter(function(l){
+    return (l.active==='1'&&l.approved!=='1')||l.id===c.levelId});
+  var os=sortedOffices().filter(function(o){
+    return o.active==='1'||o.id===c.officeId});
+  return '<form class="card" id="regForm"><div class="grid">'+
+  '<label>الرقم القومي<input id="r_nid" value="'+esc(c.nid)+'" inputmode="numeric" maxlength="14" autofocus></label>'+
+  '<label>الاسم<input id="r_name" value="'+esc(c.name)+'"></label>'+
+  '<label>التليفون<input id="r_phone" value="'+esc(c.phone)+'" inputmode="tel"></label>'+
+  '<label>المحفظ<input id="r_teacher" value="'+esc(c.teacher)+'" list="teachers"></label>'+
+  '<label>المستوى<select id="r_level">'+options(ls,c.levelId,'اختر المستوى')+'</select></label>'+
+  '<label>المكتب<select id="r_office">'+options(os,c.officeId,'بدون مكتب (خارجي)')+'</select></label></div>'+
+  '<datalist id="teachers">'+D.contestants.map(function(x){return x.teacher})
+    .filter(function(t,i,a){return t&&a.indexOf(t)===i})
+    .map(function(t){return '<option value="'+esc(t)+'">'}).join('')+'</datalist>'+
+  '<p class="hint" id="nidInfo"></p><p class="hint warn" id="nameInfo"></p>'+
+  '<div class="row mt"><button class="btn">'+(edit?'حفظ التعديل':'حفظ وتسجيل التالي')+
+  '</button>'+(edit?'<button type="button" class="btn alt" data-act="go" data-id="list">إلغاء</button>':'')+
+  '</div></form>'+
+  (edit?'':'<details class="card"><summary>تسجيل جماعي من Excel</summary>'+
+  '<p class="hint">انسخ الأعمدة بالترتيب التالي بدون عناوين: الاسم | الرقم القومي | التليفون | المحفظ</p>'+
+  '<div class="grid"><label>المستوى<select id="b_level">'+options(ls,'','اختر المستوى')+'</select></label>'+
+  '<label>المكتب<select id="b_office">'+options(os,'','بدون مكتب (خارجي)')+'</select></label></div>'+
+  '<textarea id="b_text" rows="6" class="mt" style="width:100%"></textarea>'+
+  '<div class="mt"><button class="btn" data-act="bulk">تسجيل الكشف</button></div>'+
+  '<p class="err" id="b_err" style="white-space:pre-line"></p></details>');
+};
+function nidInfo(){
+  var el=$('#r_nid'); if(!el)return;
+  var v=digits(el.value), b=birth(v), o=$('#nidInfo');
+  o.className='hint'; o.textContent='';
+  if(b){
+    o.textContent='تاريخ الميلاد: '+b.d+'/'+b.m+'/'+b.y+
+      '   |   السن: '+age(b)+' سنة   |   النوع: '+(b.male?'ذكر':'أنثى');
+    var l=level($('#r_level').value);
+    if(l&&+l.maxAge>0&&age(b)>+l.maxAge){o.className='hint err';
+      o.textContent+='   |   أكبر من شرط المستوى ('+l.maxAge+')'}
+    if(D.contestants.some(function(x){return x.nid===v&&(!edit||x.id!==edit.id)})){
+      o.className='hint err';o.textContent+='   |   مسجل بالفعل في هذا الموسم'}
+  } else if(v.length===14){o.className='hint err';o.textContent='الرقم القومي غير صحيح'}
+}
+
+/* ═══════ سجل المتسابقين ═══════ */
+V.list=function(){
+  return '<div class="card"><div class="row">'+
+  '<select id="f_level">'+options(sortedLevels(),F.level,'كل المستويات')+'</select>'+
+  '<select id="f_office">'+options(sortedOffices(),F.office,'كل المكاتب')+'</select>'+
+  '<input id="f_q" placeholder="بحث بالاسم أو الرقم أو المحفظ" value="'+esc(F.q)+'" style="flex:1">'+
+  '<button class="btn" data-act="xlsList">تصدير المتسابقين Excel</button>'+
+  '<button class="btn alt" data-act="printSheets">طباعة كشوف الرصد</button>'+
+  '<button class="btn alt" data-act="xlsSheets">كشوف الرصد Excel</button>'+
+  '<button class="btn alt" data-act="printCards">طباعة الكارنيهات</button>'+
+  '</div><p class="hint">الطباعة والتصدير للمستوى المختار، أو لكل المستويات.</p></div>'+
+  '<div class="card scroll" id="listBody">'+listTable()+'</div>';
+};
+function listTable(){
+  var q=norm(digits(F.q));
+  var rows=D.contestants.filter(function(c){
+    return (!F.level||c.levelId===F.level)&&
+      (!F.office||c.officeId===F.office)&&
+      (!q||norm([c.seat,c.name,c.nid,c.phone,c.teacher,c.searchCode].join(' ')).indexOf(q)>=0)
+  }).sort(function(a,b){return a.seat-b.seat});
+  return '<table><thead><tr><th>رقم</th><th>الاسم</th><th>الرقم الفريد</th>'+
+    '<th>الرقم القومي</th><th>المستوى</th><th>المكتب</th><th>المحفظ</th><th>التليفون</th><th></th>'+
+    '</tr></thead><tbody>'+
+  rows.map(function(c){
+    var l=level(c.levelId), o=office(c.officeId);
+    return '<tr><td>'+esc(c.seat)+'</td><td>'+esc(c.name)+'</td>'+
+      '<td><span class="code">'+esc(c.searchCode||'-')+'</span></td>'+
+      '<td>'+esc(c.nid)+'</td><td>'+esc(l?l.name:'')+'</td>'+
+      '<td>'+esc(o?o.name:'خارجي')+'</td>'+
+      '<td>'+esc(c.teacher)+'</td><td>'+esc(c.phone)+'</td>'+
+      '<td class="row"><button class="btn alt sm" data-act="copyCode" data-id="'+c.id+'">نسخ الرقم</button>'+
+      '<button class="btn alt sm" data-act="printCard" data-id="'+c.id+'">كارنيه</button>'+
+      '<button class="btn alt sm" data-act="editC" data-id="'+c.id+'">تعديل</button>'+
+      '<button class="btn red sm" data-act="delC" data-id="'+c.id+'">حذف</button></td></tr>';
+  }).join('')+
+  '</tbody></table><p class="hint">العدد: '+rows.length+'</p>';
+}
+
+/* ═══════ المكاتب ═══════ */
+V.offices=function(){
+  if(edit) return officeForm();
+  return '<div class="card row"><button class="btn" data-act="newO">إضافة مكتب جديد</button>'+
+  '<button class="btn alt" data-act="printOffices">طباعة كشف المكاتب</button>'+
+  '<button class="btn alt" data-act="xlsOffices">تصدير المكاتب Excel</button></div>'+
+  '<div class="card scroll"><table><thead><tr>'+
+  '<th>اسم المكتب</th><th>صاحب المكتب</th><th>هاتف 1</th><th>هاتف 2</th>'+
+  '<th>العنوان</th><th>المتسابقون</th><th>الحالة</th><th></th>'+
+  '</tr></thead><tbody>'+
+  sortedOffices().map(function(o){
+    var cnt=D.contestants.filter(function(c){return c.officeId===o.id}).length;
+    return '<tr><td>'+esc(o.name)+'</td><td>'+esc(o.owner)+'</td>'+
+      '<td>'+esc(o.phone1)+'</td><td>'+esc(o.phone2)+'</td>'+
+      '<td>'+esc(o.address)+'</td><td>'+cnt+'</td>'+
+      '<td><span class="badge'+(o.active==='1'?'':' off')+'">'+
+      (o.active==='1'?'نشط':'موقوف')+'</span></td>'+
+      '<td class="row"><button class="btn alt sm" data-act="editO" data-id="'+o.id+'">تعديل</button>'+
+      '<button class="btn red sm" data-act="delO" data-id="'+o.id+'">حذف</button></td></tr>';
+  }).join('')+
+  '</tbody></table>'+(D.offices.length?'':'<p class="hint">لم يتم إضافة مكاتب بعد.</p>')+'</div>';
+};
+function officeForm(){
+  return '<div class="card"><div class="grid">'+
+  '<label>اسم المكتب<input data-of="name" value="'+esc(edit.name)+'"></label>'+
+  '<label>صاحب المكتب<input data-of="owner" value="'+esc(edit.owner)+'"></label>'+
+  '<label>هاتف 1<input data-of="phone1" value="'+esc(edit.phone1)+'" inputmode="tel"></label>'+
+  '<label>هاتف 2<input data-of="phone2" value="'+esc(edit.phone2)+'" inputmode="tel"></label>'+
+  '<label>العنوان (اختياري)<input data-of="address" value="'+esc(edit.address)+'"></label>'+
+  '<label>الحالة<select data-of="active"><option value="1">نشط</option>'+
+  '<option value="0"'+(edit.active!=='1'?' selected':'')+'>موقوف</option></select></label></div>'+
+  '<div class="row mt"><button class="btn" data-act="saveO">حفظ المكتب</button>'+
+  '<button class="btn alt" data-act="cancel">إلغاء</button></div></div>';
+}
+
+/* ═══════ المستويات ═══════ */
+V.levels=function(){
+  if(edit) return levelForm();
+  var others=D.seasons.filter(function(x){return x!==D.settings.season});
+  return '<div class="card row"><button class="btn" data-act="newL">إضافة مستوى جديد</button>'+
+  (others.length?'<select id="copyFrom">'+others.map(function(x){
+    return '<option>'+esc(x)+'</option>'}).join('')+'</select>'+
+    '<button class="btn alt" data-act="copyL">نسخ مستويات هذا الموسم</button>':'')+'</div>'+
+  '<div class="card scroll"><table><thead><tr><th>الترتيب</th><th>المستوى</th><th>المقدار</th>'+
+  '<th>البنود</th><th>المجموع</th><th>لجنة التحكيم</th><th>الحالة</th><th></th></tr></thead><tbody>'+
+  sortedLevels().map(function(l){
+    return '<tr><td>'+esc(l.order)+'</td><td>'+esc(l.name)+'</td><td>'+esc(l.amount)+'</td>'+
+      '<td>'+l.items.map(function(i){return esc(i.name)+' ('+i.max+')'}).join(' · ')+'</td>'+
+      '<td>'+maxOf(l)+'</td><td>'+esc(judgeNames(l).join(' و '))+'</td>'+
+      '<td><span class="badge'+(l.active==='1'?'':' off')+'">'+
+      (l.approved==='1'?'معتمد':l.active==='1'?'نشط':'موقوف')+'</span></td>'+
+      '<td class="row"><button class="btn alt sm" data-act="editL" data-id="'+l.id+'">تعديل</button>'+
+      '<button class="btn red sm" data-act="delL" data-id="'+l.id+'">حذف</button></td></tr>';
+  }).join('')+
+  '</tbody></table></div>';
+};
+function levelForm(){
+  var js=D.judges.filter(function(j){return j.active==='1'||edit.judges.indexOf(j.id)>=0});
+  return '<div class="card"><div class="grid">'+
+  '<label>اسم المستوى<input data-f="name" value="'+esc(edit.name)+'"></label>'+
+  '<label>المقدار<input data-f="amount" value="'+esc(edit.amount)+'" placeholder="مثال: 15 جزء"></label>'+
+  '<label>أقصى سن (0 = بدون شرط)<input data-f="maxAge" type="number" min="0" value="'+esc(edit.maxAge)+'"></label>'+
+  '<label>الترتيب<input data-f="order" type="number" value="'+esc(edit.order)+'"></label>'+
+  '<label>المحكم الأول<select data-f="j0">'+options(js,edit.judges[0],'اختر')+'</select></label>'+
+  '<label>المحكم الثاني (اختياري)<select data-f="j1">'+options(js,edit.judges[1],'بدون')+'</select></label>'+
+  '<label>الحالة<select data-f="active"><option value="1">نشط</option>'+
+  '<option value="0"'+(edit.active!=='1'?' selected':'')+'>موقوف</option></select></label></div>'+
+  '<h3>الأسئلة / البنود</h3><div class="row"><span>توليد سريع:</span>'+
+  '<input id="genN" type="number" value="5" min="1" style="width:80px">'+
+  '<span>سؤال، كل سؤال من</span>'+
+  '<input id="genM" type="number" value="20" min="1" style="width:80px">'+
+  '<button class="btn alt" data-act="gen">توليد</button></div>'+
+  '<div class="scroll"><table class="mt"><thead><tr><th>اسم العمود</th><th>الدرجة</th>'+
+  '<th>لكسر التعادل</th><th></th></tr></thead><tbody>'+
+  edit.items.map(function(it,i){
+    return '<tr><td><input data-item="'+i+'" data-k="name" value="'+esc(it.name)+'"></td>'+
+      '<td><input type="number" min="0.5" step="any" data-item="'+i+'" data-k="max" value="'+esc(it.max)+'"></td>'+
+      '<td><input type="radio" name="tie" data-tie="'+i+'"'+(+edit.tieItem===i?' checked':'')+'></td>'+
+      '<td><button class="btn red sm" data-act="delItem" data-id="'+i+'">حذف</button></td></tr>';
+  }).join('')+
+  '</tbody></table></div><div class="row mt"><button class="btn alt" data-act="addItem">إضافة عمود</button>'+
+  '<b>المجموع: <span id="itemsSum">'+maxOf(edit)+'</span></b></div>'+
+  '<div class="row mt"><button class="btn" data-act="saveL">حفظ المستوى</button>'+
+  '<button class="btn alt" data-act="cancel">إلغاء</button></div></div>';
+}
+
+/* ═══════ لجنة التحكيم ═══════ */
+V.judges=function(){
+  var j=edit||{name:'',phone:'',active:'1'};
+  return '<form class="card" id="judgeForm"><div class="grid">'+
+  '<label>اسم المحكم<input id="j_name" value="'+esc(j.name)+'"></label>'+
+  '<label>التليفون<input id="j_phone" value="'+esc(j.phone)+'"></label>'+
+  '<label>الحالة<select id="j_active"><option value="1">نشط</option>'+
+  '<option value="0"'+(j.active!=='1'?' selected':'')+'>موقوف</option></select></label></div>'+
+  '<div class="row mt"><button class="btn">'+(edit?'حفظ التعديل':'إضافة محكم')+'</button>'+
+  (edit?'<button type="button" class="btn alt" data-act="cancel">إلغاء</button>':'')+
+  '</div></form>'+
+  '<div class="card scroll"><table><thead><tr><th>الاسم</th><th>التليفون</th><th>الحالة</th><th></th></tr></thead><tbody>'+
+  D.judges.map(function(x){
+    return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td>'+
+      '<td><span class="badge'+(x.active==='1'?'':' off')+'">'+
+      (x.active==='1'?'نشط':'موقوف')+'</span></td>'+
+      '<td class="row"><button class="btn alt sm" data-act="editJ" data-id="'+x.id+'">تعديل</button>'+
+      '<button class="btn red sm" data-act="delJ" data-id="'+x.id+'">حذف</button></td></tr>';
+  }).join('')+
+  '</tbody></table></div>';
+};
+
+/* ═══════ رصد الدرجات ═══════ */
+V.scores=function(){
+  var l=level(F.scoreLevel);
+  var h='<div class="card"><div class="row">'+
+  '<select id="s_level">'+options(sortedLevels(),F.scoreLevel,'اختر المستوى')+'</select>'+
+  (l&&l.approved!=='1'?'<button class="btn" data-act="saveS">حفظ الدرجات</button>':'')+'</div>'+
+  (l?'<p class="hint">'+(l.approved==='1'?
+    'هذا المستوى معتمد ومقفل. لإلغاء الاعتماد انتقل إلى شاشة النتائج.':
+    'للتنقل بين المتسابقين استخدم Enter أو الأسهم، وبين الأسئلة استخدم Tab.')+
+    '   |   لجنة التحكيم: '+esc(judgeNames(l).join(' و '))+'</p>':'')+'</div>';
+  if(!l)return h;
+  var dis=l.approved==='1'?' disabled':'';
+  return h+'<div class="card scroll"><table><thead><tr><th>رقم</th><th>الاسم</th>'+
+  l.items.map(function(i){return '<th>'+esc(i.name)+' ('+i.max+')</th>'}).join('')+
+  '<th>المجموع ('+maxOf(l)+')</th><th>غائب</th></tr></thead><tbody>'+
+  inLevel(l.id).map(function(c){
+    var s=scoreOf(c.id), ab=s&&s.absent==='1';
+    return '<tr data-row="'+c.id+'"><td>'+esc(c.seat)+'</td><td>'+esc(c.name)+'</td>'+
+      l.items.map(function(it,i){
+        return '<td><input type="number" min="0" max="'+it.max+
+          '" step="any" data-col="'+i+'" value="'+(s&&!ab?esc(s.values[i]):'')+
+          '"'+(ab?' disabled':dis)+'></td>'
+      }).join('')+
+      '<td><b class="tot">'+(s&&!ab?sum(s.values):'-')+'</b></td>'+
+      '<td><input type="checkbox" data-absent'+(ab?' checked':'')+dis+'></td></tr>';
+  }).join('')+'</tbody></table></div>';
+};
+
+/* ═══════ النتائج والترتيب ═══════ */
+V.results=function(){
+  return sortedLevels().map(function(l){
+    var r=ranking(l);
+    return '<div class="card"><div class="row">'+
+    '<b style="flex:1">'+esc(l.name)+'</b>'+
+    '<button class="btn alt sm" data-act="printR" data-id="'+l.id+'">طباعة</button>'+
+    (l.approved==='1'&&r.length?'<label class="row">شهادات الأوائل حتى المركز<input type="number" min="1" value="3" data-top="'+l.id+'" style="width:64px;padding:5px"></label><button class="btn alt sm" data-act="certs" data-id="'+l.id+'">طباعة الشهادات</button>':'')+
+    '<button class="btn '+(l.approved==='1'?'red':'')+' sm" data-act="approve" data-id="'+l.id+'">'+
+    (l.approved==='1'?'إلغاء الاعتماد':'اعتماد وقفل')+'</button></div>'+
+    (r.length?'<div class="scroll"><table class="mt"><thead><tr><th>الترتيب</th><th>رقم</th>'+
+      '<th>الاسم</th><th>المجموع</th><th>النسبة</th></tr></thead><tbody>'+
+      r.map(function(x){
+        return '<tr><td>'+x.rank+(x.dup?' (مكرر)':'')+'</td>'+
+          '<td>'+esc(x.c.seat)+'</td><td>'+esc(x.c.name)+'</td>'+
+          '<td>'+x.total+' / '+maxOf(l)+'</td>'+
+          '<td>'+round(x.total/maxOf(l)*100)+'%</td></tr>';
+      }).join('')+'</tbody></table></div>':
+      '<p class="hint">لا توجد درجات مسجلة بعد</p>')+'</div>';
+  }).join('')||'<div class="card">لا توجد مستويات</div>';
+};
+
+/* ═══════ الاستعلام ═══════ */
+V.search=function(){
+  return '<form class="card" id="searchForm"><div class="row">'+
+  '<input id="s_q" placeholder="الرقم الفريد أو الرقم القومي" style="flex:1;min-width:200px" autofocus>'+
+  '<button class="btn">بحث</button></div><p class="hint">البحث في موسم '+esc(D.settings.season)+'.</p><div id="s_out"></div></form>';
+};
+function doSearch(){
+  var q=digits($('#s_q').value).replace(/\D/g,''), o=$('#s_out');
+  var c=q?D.contestants.filter(function(x){return x.nid===q||x.searchCode===q})[0]:null;
+  if(!c){o.innerHTML='<p class="err">لا يوجد متسابق بهذا الرقم في الموسم الحالي</p>';return}
+  var l=level(c.levelId), s=scoreOf(c.id), body;
+  if(!s) body='<p class="hint">لم تُرصد درجته بعد</p>';
+  else if(s.absent==='1') body='<p class="err">غائب</p>';
+  else{
+    var all=ranking(l), x=all.filter(function(r){return r.c.id===c.id})[0];
+    body='<div class="big">'+round(x.total/maxOf(l)*100)+'%</div><p>المجموع: <b>'+x.total+'</b> من '+maxOf(l)+
+      '<br>الترتيب: <b>'+x.rank+(x.dup?' (مكرر)':'')+'</b> من '+all.length+'</p>';
+  }
+  o.innerHTML='<div class="res"><h3>'+esc(c.name)+'</h3><p>'+esc(l?l.name:'')+' · رقم المتسابق '+esc(c.seat)+
+    ' · <span class="code">'+esc(c.searchCode||'-')+'</span></p>'+body+
+    (l&&l.approved!=='1'?'<p class="warn">نتيجة هذا المستوى غير معتمدة بعد</p>':'')+'</div>';
+}
+
+/* ═══════ الإعدادات ═══════ */
+V.settings=function(){
+  var s=D.settings, link=API_URL+'?p=result';
+  var audit=(D.audit||[]).slice(0,30);
+  return '<form class="card" id="setForm"><div class="grid">'+
+  '<label>اسم المسابقة<input id="t_name" value="'+esc(s.name)+'"></label>'+
+  '<label>الجهة<input id="t_org" value="'+esc(s.org)+'"></label>'+
+  '<label>الموسم<input id="t_season" value="'+esc(s.season)+'"></label>'+
+  '<label>تاريخ حساب السن (فاضي = النهارده)<input type="date" id="t_ref" value="'+esc(s.refDate)+'"></label>'+
+  '<label>التسجيل<select id="t_open"><option value="1">مفتوح</option>'+
+  '<option value="0"'+(s.regOpen!=='1'?' selected':'')+'>مغلق</option></select></label>'+
+  '<label>إعلان النتائج للجمهور<select id="t_publish"><option value="0">مخفية</option>'+
+  '<option value="1"'+(s.publish==='1'?' selected':'')+'>معلنة (المستويات المعتمدة فقط)</option></select></label></div>'+
+  '<h3>شعار الجمعية</h3><div class="row">'+
+  '<img id="logoPrev" src="'+esc(s.logo||LOGO_DATA_URI)+'" alt="" style="width:84px;height:84px;object-fit:contain;border:1px solid var(--line);border-radius:50%;background:#fff">'+
+  '<label>ارفع الشعار من جهازك (الأفضل للطباعة)<input type="file" id="t_file" accept="image/*"></label></div>'+
+  '<label class="mt">أو رابط الشعار<input id="t_logo" value="'+esc(s.logo)+'"></label>'+
+  '<p class="hint">لبدء موسم جديد: غيّر اسم الموسم واحفظ، ثم انسخ المستويات من شاشة المستويات.</p>'+
+  '<button class="btn">حفظ الإعدادات</button></form>'+
+  '<div class="card"><h3 style="margin-top:0">رابط استعلام أولياء الأمور</h3>'+
+  '<div class="row"><input readonly value="'+esc(link)+'" style="flex:1;min-width:220px;direction:ltr">'+
+  '<button class="btn alt" data-act="copyLink">نسخ الرابط</button></div>'+
+  '<p class="hint">يظهر فيه الاسم والمستوى والدرجة والترتيب فقط، وللمستويات المعتمدة بعد اختيار «معلنة».</p></div>'+
+  '<div class="card"><h3 style="margin-top:0">سجل التدقيق (آخر 30 عملية)</h3>'+
+  (audit.length?'<div class="scroll"><table><thead><tr><th>الوقت</th><th>العملية</th>'+
+    '<th>التفاصيل</th></tr></thead><tbody>'+
+    audit.map(function(a){
+      return '<tr><td>'+esc(a.time)+'</td><td>'+esc(a.action)+'</td>'+
+        '<td>'+esc(a.details)+'</td></tr>';
+    }).join('')+'</tbody></table></div>':
+    '<p class="hint">لا يوجد سجل بعد.</p>')+'</div>';
+};
+function readLogo(file){
+  var url=URL.createObjectURL(file), im=new Image();
+  im.onload=function(){
+    var size=320, out='';
+    while(size>=96){
+      var k=Math.min(1,size/Math.max(im.width,im.height)), cv=document.createElement('canvas');
+      cv.width=Math.round(im.width*k); cv.height=Math.round(im.height*k);
+      cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+      out=cv.toDataURL('image/png');
+      if(out.length<45000)break;
+      size=Math.round(size*.8);
+    }
+    URL.revokeObjectURL(url);
+    if(!out||out.length>=45000){toast('تعذر تصغير الصورة، جرب صورة أبسط',true);return}
+    $('#t_logo').value=out; $('#logoPrev').src=out;
+    toast('الشعار جاهز. اضغط «حفظ الإعدادات»');
+  };
+  im.onerror=function(){toast('الملف ده مش صورة صالحة',true)};
+  im.src=url;
+}
+
+/* ═══════ الطباعة والتصدير ═══════ */
+function printDoc(body, opt){
+  opt=opt||{};
+  var html=(
+'<!DOCTYPE html><html dir="rtl"><meta charset="utf-8"><title>طباعة</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"><style>'+
+    '@page{size:A4 '+(opt.landscape?'landscape':'portrait')+';margin:10mm}'+
+    '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+    'body{font-family:Cairo,Tahoma,sans-serif;color:#111;margin:0;font-size:12.5px}'+
+    'section{break-after:page}section:last-child{break-after:auto}'+
+    '.hd{display:flex;align-items:center;gap:14px;border-bottom:3px double #c9a24b;padding-bottom:8px;margin-bottom:12px}'+
+    '.hd .t{flex:1;text-align:center}.hd .sp{width:84px}'+
+    '.hd h1{font:700 23px Amiri,serif;margin:0;color:#0d4f3c}.hd p{margin:1px 0;font-size:12px;color:#444}'+
+    '.hd img{width:84px;height:84px;object-fit:contain}'+
+    'table{width:100%;border-collapse:collapse;font-size:12px}'+
+    'th,td{border:1px solid #555;padding:6px 8px}td{height:26px;text-align:center}td.n{text-align:right;white-space:nowrap}'+
+    'th{background:#e7efe9;font-weight:700}thead{display:table-header-group}tr{break-inside:avoid}'+
+    '.sig{display:flex;justify-content:space-around;margin-top:28px;font-size:12px;break-inside:avoid}'+
+    '.cards{display:grid;grid-template-columns:1fr 1fr;gap:5mm}'+
+    '.cd{height:62mm;border:1.5px solid #0d4f3c;border-radius:4mm;overflow:hidden;break-inside:avoid;text-align:center;display:flex;flex-direction:column}'+
+    '.cd .top{background:#0d4f3c;color:#fff;display:flex;align-items:center;gap:3mm;padding:2mm 3mm;border-bottom:1mm solid #c9a24b}'+
+    '.cd .top img{width:14mm;height:14mm;object-fit:contain;background:#fff;border-radius:50%;padding:.6mm}'+
+    '.cd .top b{font:700 15px Amiri,serif;display:block}.cd .top span{font-size:9.5px}'+
+    '.cd .nm{font:700 20px Amiri,serif;color:#0d4f3c;margin-top:2.5mm}.cd .lv{font-size:11.5px}'+
+    '.cd .no{margin:auto 4mm 3mm;background:#f4ecd6;border:1px dashed #9a7726;border-radius:3mm;padding:1.5mm}'+
+    '.cd .no small{display:block;font-size:9.5px;color:#6b5418}.cd .no strong{font-size:22px;letter-spacing:4px;color:#0d4f3c}'+
+    '.ct{height:188mm;border:2.5mm solid #0d4f3c;padding:2mm}'+
+    '.ct>div{height:100%;border:1mm double #c9a24b;text-align:center;padding:7mm 18mm;display:flex;flex-direction:column;align-items:center;background:#fffdf6}'+
+    '.ct img{width:32mm;height:32mm;object-fit:contain}'+
+    '.ct .org{font-size:13px;color:#444}.ct h1{font:700 50px/1.25 Amiri,serif;color:#9a7726;margin:1mm 0}'+
+    '.ct .h{font:400 21px Amiri,serif;color:#0d4f3c}.ct .p{font-size:16px;margin-top:4mm}'+
+    '.ct .nm{font:700 38px/1.5 Amiri,serif;color:#0d4f3c;border-bottom:1px solid #c9a24b;padding:0 14mm}'+
+    '.ct .d{font-size:16px;line-height:2;margin-top:3mm}'+
+    '.ct .sig{width:100%;margin-top:auto;font-size:14px}'+
+    '</style>'+body+'</html>');
+  /* الطباعة من إطار داخل الصفحة: من غير Pop-ups، ومش بنطبع قبل ما الشعار والخطوط يتحملوا */
+  var old=document.getElementById('printFrame'); if(old)old.remove();
+  var f=document.createElement('iframe');
+  f.id='printFrame';
+  f.style.cssText='position:fixed;left:-20000px;top:0;border:0;width:'+(opt.landscape?1123:794)+'px;height:1123px';
+  $('#busy').hidden=false;
+  f.onload=function(){
+  var w=f.contentWindow;
+  var imgs=Array.prototype.slice.call(w.document.images);
+  var waits=imgs.map(function(im){
+    return new Promise(function(done){
+      function bad(){im.style.visibility='hidden';done()}
+      if(im.complete){im.naturalWidth?done():bad()}
+      else{im.addEventListener('load',done);im.addEventListener('error',bad)}
+    });
+  });
+  var loaded=w.document.fonts?w.document.fonts.ready:null;
+  Promise.race([Promise.all(waits.concat(loaded)),new Promise(function(r){setTimeout(r,8000)})])
+    .then(function(){$('#busy').hidden=true;w.focus();w.print()});
+  };
+  f.srcdoc=html;
+  document.body.appendChild(f);
+}
+function logoTag(){
+  return '<img src="'+esc(D.settings.logo||LOGO_DATA_URI)+'" alt="">';
+}
+function header(title){
+  var s=D.settings;
+  return '<div class="hd">'+logoTag()+'<div class="t"><p>'+esc(s.org)+'</p><h1>'+esc(s.name)+' - موسم '+esc(s.season)+
+    '</h1><p><b>'+esc(title)+'</b></p></div><span class="sp"></span></div>';
+}
+function cardsDoc(list){
+  var s=D.settings, out='';
+  for(var i=0;i<list.length;i+=8){
+    out+='<section><div class="cards">'+list.slice(i,i+8).map(function(c){
+      var l=level(c.levelId);
+      return '<div class="cd"><div class="top">'+logoTag()+'<div style="flex:1"><b>'+esc(s.name)+'</b><span>'+esc(s.org)+' · موسم '+esc(s.season)+'</span></div></div>'+
+        '<div class="nm">'+esc(c.name)+'</div><div class="lv">'+esc(l?l.name:'')+' · رقم المتسابق: '+esc(c.seat)+'</div>'+
+        '<div class="no"><small>الرقم الفريد للاستعلام عن النتيجة</small><strong dir="ltr">'+esc(c.searchCode||'-')+'</strong></div></div>';
+    }).join('')+'</div></section>';
+  }
+  printDoc(out);
+}
+function printCerts(id){
+  var l=level(id), s=D.settings;
+  var top=+($('[data-top="'+id+'"]').value)||3;
+  var rows=ranking(l).filter(function(x){return x.rank<=top});
+  var ord=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+  if(!rows.length){toast('لا يوجد فائزون في هذا المدى',true);return}
+  printDoc(rows.map(function(x){
+    var her=(birth(x.c.nid)||{male:true}).male?'ه':'ها';
+    return '<section><div class="ct"><div>'+logoTag()+'<div class="org">'+esc(s.org)+'</div>'+
+      '<h1>شهادة تقدير</h1><div class="h">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</div>'+
+      '<div class="p">يسرنا أن نتقدم بخالص التهنئة إلى</div><div class="nm">'+esc(x.c.name)+'</div>'+
+      '<div class="d">لحصول'+her+' على <b>المركز '+(ord[x.rank]||x.rank)+(x.dup?' (مكرر)':'')+'</b> في مستوى <b>'+esc(l.name)+'</b>'+
+      ' بنسبة <b>'+round(x.total/maxOf(l)*100)+'%</b><br>في '+esc(s.name)+' - موسم '+esc(s.season)+
+      '<br>سائلين الله أن يجعل'+her+' من أهل القرآن</div>'+
+      '<div class="sig"><span>لجنة التحكيم<br>'+esc(judgeNames(l).join(' و '))+'</span><span>رئيس مجلس الإدارة<br>..................</span></div>'+
+      '</div></div></section>';
+  }).join(''),{landscape:true});
+}
+function chosenLevels(){
+  var ls=sortedLevels().filter(function(l){
+    return (!F.level||l.id===F.level)&&inLevel(l.id).length});
+  if(!ls.length)toast('لا يوجد متسابقون للتصدير',true);
+  return ls;
+}
+function printSheets(){
+  var ls=chosenLevels(); if(!ls.length)return;
+  printDoc(ls.map(function(l){
+    var j=judgeNames(l);
+    return '<section>'+header('كشف رصد درجات: '+l.name+(l.amount?' ('+l.amount+')':''))+
+      '<table><thead><tr><th>رقم المتسابق</th><th>الاسم</th>'+
+      l.items.map(function(i){return '<th>'+esc(i.name)+'<br>('+i.max+')</th>'}).join('')+
+      '<th>المجموع<br>('+maxOf(l)+')</th><th>ملاحظات</th></tr></thead><tbody>'+
+      inLevel(l.id).map(function(c){
+        return '<tr><td>'+esc(c.seat)+'</td><td class="n">'+esc(c.name)+'</td>'+
+          l.items.map(function(){return '<td></td>'}).join('')+'<td></td><td></td></tr>';
+      }).join('')+
+      '</tbody></table><div class="sig">'+j.map(function(n){
+        return '<span>المحكم: '+esc(n)+'<br><br>التوقيع: ..................</span>'
+      }).join('')+'</div></section>';
+  }).join(''));
+}
+function printResults(id){
+  var l=level(id), r=ranking(l);
+  if(!r.length){toast('لا توجد درجات للطباعة',true);return}
+  printDoc('<section>'+header('نتيجة: '+l.name+(l.approved==='1'?'':' (غير معتمدة)'))+
+    '<table><thead><tr><th>الترتيب</th><th>رقم المتسابق</th><th>الاسم</th>'+
+    '<th>المجموع ('+maxOf(l)+')</th><th>النسبة</th></tr></thead><tbody>'+
+    r.map(function(x){
+      return '<tr><td>'+x.rank+(x.dup?' (مكرر)':'')+'</td>'+
+        '<td>'+esc(x.c.seat)+'</td><td class="n">'+esc(x.c.name)+'</td>'+
+        '<td>'+x.total+'</td><td>'+round(x.total/maxOf(l)*100)+'%</td></tr>';
+    }).join('')+'</tbody></table></section>');
+}
+function printOffices(){
+  var os=sortedOffices();
+  if(!os.length){toast('لا توجد مكاتب للطباعة',true);return}
+  printDoc('<section>'+header('كشف المكاتب')+
+    '<table><thead><tr><th>م</th><th>اسم المكتب</th><th>صاحب المكتب</th>'+
+    '<th>هاتف 1</th><th>هاتف 2</th><th>العنوان</th><th>عدد المتسابقين</th></tr></thead><tbody>'+
+    os.map(function(o,i){
+      var cnt=D.contestants.filter(function(c){return c.officeId===o.id}).length;
+      return '<tr><td>'+(i+1)+'</td><td class="n">'+esc(o.name)+'</td>'+
+        '<td class="n">'+esc(o.owner)+'</td><td>'+esc(o.phone1)+'</td>'+
+        '<td>'+esc(o.phone2)+'</td><td class="n">'+esc(o.address)+'</td>'+
+        '<td>'+cnt+'</td></tr>';
+    }).join('')+'</tbody></table></section>');
+}
+function exportXlsx(sheetMode){
+  if(!window.XLSX){toast('مكتبة Excel لم تتحمل. يرجى مراجعة الاتصال وتحديث الصفحة',true);return}
+  var ls=chosenLevels(); if(!ls.length)return;
+  var wb=XLSX.utils.book_new(), used={};
+  wb.Workbook={Views:[{RTL:true}]};
+  ls.forEach(function(l){
+    var head, rows;
+    if(sheetMode){
+      head=['رقم المتسابق','الاسم'].concat(l.items.map(function(i){return i.name+' ('+i.max+')'}),
+        ['المجموع ('+maxOf(l)+')','ملاحظات']);
+      rows=inLevel(l.id).map(function(c){
+        return [+c.seat,c.name].concat(l.items.map(function(){return ''}),['','']);
+      });
+    }else{
+      head=['رقم المتسابق','الاسم','الرقم الفريد','الرقم القومي','التليفون','المحفظ','المكتب'];
+      rows=inLevel(l.id).map(function(c){
+        var o=office(c.officeId);
+        return [+c.seat,c.name,c.searchCode||'',c.nid,c.phone,c.teacher,o?o.name:'خارجي'];
+      });
+    }
+    var ws=XLSX.utils.aoa_to_sheet([head].concat(rows));
+    if(sheetMode){
+      var last=XLSX.utils.encode_col(1+l.items.length);
+      rows.forEach(function(_,i){
+        var n=i+2;
+        ws[XLSX.utils.encode_cell({r:i+1,c:2+l.items.length})]=
+          {t:'n',f:'IF(COUNT(C'+n+':'+last+n+')=0,"",SUM(C'+n+':'+last+n+'))'};
+      });
+    }
+    ws['!cols']=head.map(function(_,i){return {wch:i===1?34:17}});
+    var base=(l.name.replace(/[\\\/?*\[\]:']/g,' ').trim()||'مستوى').slice(0,27), nm=base, k=2;
+    while(used[nm.toLowerCase()])nm=base+' '+(k++);
+    used[nm.toLowerCase()]=1;
+    XLSX.utils.book_append_sheet(wb,ws,nm);
+  });
+  XLSX.writeFile(wb,(sheetMode?'كشوف الرصد ':'المتسابقون ')+
+    String(D.settings.season).replace(/[\\\/:*?"<>|]/g,'-')+'.xlsx');
+}
+function exportOfficesXlsx(){
+  if(!window.XLSX){toast('مكتبة Excel لم تتحمل',true);return}
+  var os=sortedOffices();
+  if(!os.length){toast('لا توجد مكاتب',true);return}
+  var wb=XLSX.utils.book_new();
+  wb.Workbook={Views:[{RTL:true}]};
+  var head=['م','اسم المكتب','صاحب المكتب','هاتف 1','هاتف 2','العنوان','عدد المتسابقين','الحالة'];
+  var rows=os.map(function(o,i){
+    var cnt=D.contestants.filter(function(c){return c.officeId===o.id}).length;
+    return [i+1,o.name,o.owner,o.phone1,o.phone2,o.address,cnt,o.active==='1'?'نشط':'موقوف'];
+  });
+  var ws=XLSX.utils.aoa_to_sheet([head].concat(rows));
+  ws['!cols']=head.map(function(_,i){return {wch:i===2?22:17}});
+  XLSX.utils.book_append_sheet(wb,ws,'المكاتب');
+  XLSX.writeFile(wb,'المكاتب '+String(D.settings.season)+'.xlsx');
+}
+
+/* ═══════ الأحداث ═══════ */
+function saved(msg){return function(){toast(msg||'تم الحفظ');edit=null;render()}}
+
+function saveLevel(force){
+  call('saveLevel',{id:edit.id,name:edit.name,amount:edit.amount,maxAge:edit.maxAge,
+    order:edit.order,active:edit.active==='1',judges:edit.judges.filter(String),
+    items:edit.items,tieItem:edit.tieItem,force:force},saved(),function(m){
+    if(m!=='HAS_SCORES')return false;
+    if(confirm('هذا المستوى يحتوي على درجات مرصودة. تغيير عدد البنود أو درجاتها سيؤدي إلى حذف جميع درجاته. هل أنت متأكد؟'))
+      saveLevel(true);
+    return true;
+  });
+}
+
+var A = {
+  go:function(id){go(id)},
+  cancel:function(){edit=null;render()},
+
+  bulk:function(){
+    var lv=$('#b_level').value;
+    if(!lv){toast('يرجى اختيار المستوى',true);return}
+    var of=$('#b_office').value;
+    var rows=$('#b_text').value.split(/\r?\n/).filter(function(x){return x.trim()})
+      .map(function(x){
+        var p=x.split('\t');
+        return {name:p[0],nid:digits(p[1]).trim(),phone:digits(p[2]),teacher:p[3]||''};
+      });
+    if(!rows.length)return;
+    call('bulkAdd',{levelId:lv,officeId:of,rows:rows},function(r){
+      toast('تم تسجيل '+r.added+' متسابق');
+      if(r.errors.length){$('#b_err').textContent='لم يتم تسجيل:\n'+r.errors.join('\n')}
+      else render();
+    });
+  },
+  editC:function(id){edit=D.contestants.filter(function(c){return c.id===id})[0];page='reg';render()},
+  delC:function(id){if(confirm('هل تريد حذف المتسابق ودرجاته؟'))
+    call('deleteContestant',{id:id},saved('تم الحذف'))},
+  copyCode:function(id){
+    var c=D.contestants.filter(function(x){return x.id===id})[0];
+    if(!c||!c.searchCode)return;
+    if(navigator.clipboard){navigator.clipboard.writeText(c.searchCode).then(function(){
+      toast('تم نسخ الرقم الفريد: '+c.searchCode);
+    })}
+    else {toast('الرقم الفريد: '+c.searchCode)}
+  },
+  xlsList:function(){exportXlsx(false)},
+  xlsSheets:function(){exportXlsx(true)},
+  xlsOffices:function(){exportOfficesXlsx()},
+  printSheets:printSheets,
+  printR:printResults,
+  certs:printCerts,
+  printCard:function(id){cardsDoc(D.contestants.filter(function(c){return c.id===id}))},
+  printCards:function(){
+    var l=D.contestants.filter(function(c){return (!F.level||c.levelId===F.level)&&(!F.office||c.officeId===F.office)})
+      .sort(function(a,b){return a.seat-b.seat});
+    if(!l.length){toast('لا يوجد متسابقون للطباعة',true);return}
+    cardsDoc(l);
+  },
+  copyLink:function(){
+    var t=API_URL+'?p=result';
+    navigator.clipboard.writeText(t).then(function(){toast('تم نسخ الرابط')},function(){toast(t)});
+  },
+  printOffices:printOffices,
+
+  newO:function(){edit={name:'',owner:'',phone1:'',phone2:'',address:'',active:'1'};render()},
+  editO:function(id){edit=JSON.parse(JSON.stringify(office(id)));render()},
+  delO:function(id){if(confirm('هل تريد حذف المكتب؟'))
+    call('deleteOffice',{id:id},saved('تم الحذف'))},
+  saveO:function(){
+    var p={
+      id:edit.id||'',
+      name:edit.name,
+      owner:edit.owner,
+      phone1:digits(edit.phone1),
+      phone2:digits(edit.phone2),
+      address:edit.address,
+      active:edit.active==='1'
+    };
+    call('saveOffice',p,saved('تم حفظ المكتب'));
+  },
+
+  newL:function(){edit={name:'',amount:'',maxAge:0,order:D.levels.length+1,
+    active:'1',judges:[],items:[],tieItem:-1};render()},
+  editL:function(id){edit=JSON.parse(JSON.stringify(level(id)));render()},
+  delL:function(id){if(confirm('هل تريد حذف المستوى؟'))
+    call('deleteLevel',{id:id},saved('تم الحذف'))},
+  copyL:function(){call('copyLevels',{from:$('#copyFrom').value},
+    function(n){toast('تم نسخ '+n+' مستوى');render()})},
+  gen:function(){
+    var n=Math.min(50,+$('#genN').value||0), m=+$('#genM').value;
+    edit.items=[];for(var i=1;i<=n;i++)edit.items.push({name:'س'+i,max:m});
+    edit.tieItem=-1;render();
+  },
+  addItem:function(){edit.items.push({name:'',max:10});render()},
+  delItem:function(i){i=+i;edit.items.splice(i,1);
+    if(+edit.tieItem===i)edit.tieItem=-1;
+    else if(edit.tieItem>i)edit.tieItem--;
+    render()},
+  saveL:function(){saveLevel(false)},
+
+  editJ:function(id){edit=D.judges.filter(function(j){return j.id===id})[0];render()},
+  delJ:function(id){if(confirm('هل تريد حذف المحكم؟'))
+    call('deleteJudge',{id:id},saved('تم الحذف'))},
+
+  saveS:function(){
+    var rows=[],bad='';
+    $$('tr.dirty').forEach(function(tr){
+      var id=tr.dataset.row, ab=tr.querySelector('[data-absent]').checked;
+      var vals=Array.prototype.map.call(tr.querySelectorAll('[data-col]'),function(x){return x.value});
+      var empty=vals.every(function(v){return v===''});
+      if(ab)rows.push({id:id,absent:true});
+      else if(empty){if(scoreOf(id))rows.push({id:id,clear:true})}
+      else if(vals.some(function(v){return v===''}))
+        bad=bad||('يرجى استكمال جميع الأسئلة للمتسابق: '+tr.children[1].textContent);
+      else rows.push({id:id,values:vals.map(Number)});
+    });
+    if(bad){toast(bad,true);return}
+    if(!rows.length){toast('لا توجد تغييرات للحفظ');return}
+    call('saveScores',{levelId:F.scoreLevel,rows:rows},function(){
+      dirty=false;toast('تم حفظ الدرجات');render()});
+  },
+  approve:function(id){
+    var on=level(id).approved!=='1';
+    if(confirm(on?'هل تريد اعتماد النتيجة وقفل المستوى؟':'هل تريد إلغاء الاعتماد وفتح المستوى للتعديل؟'))
+      call('setApproved',{id:id,value:on},saved());
+  }
+};
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');
+  if(b){e.preventDefault();A[b.dataset.act](b.dataset.id)}
+});
+
+document.addEventListener('submit',function(e){
+  var id=e.target.id;
+  e.preventDefault();
+  if(id==='searchForm')doSearch();
+  if(id==='regForm'){
+    var p={
+      id:edit?edit.id:'',
+      nid:digits($('#r_nid').value),
+      name:$('#r_name').value,
+      phone:digits($('#r_phone').value),
+      teacher:$('#r_teacher').value,
+      levelId:$('#r_level').value,
+      officeId:$('#r_office').value
+    };
+    var was=edit;
+    call('saveContestant',p,function(r){
+      if(!was){sticky={levelId:p.levelId,teacher:p.teacher}}
+      var msg=was?'تم التعديل':'تم تسجيل '+r.name+'\nرقم المتسابق: '+r.seat+
+        '\nالرقم الفريد: '+r.searchCode+'\nيمكنك طباعة الكارنيه من سجل المتسابقين';
+      toast(msg);
+      edit=null; if(was)page='list'; render();
+      var f=$('#r_nid'); if(f)f.focus();
+    });
+  }
+  if(id==='judgeForm')call('saveJudge',{
+    id:edit?edit.id:'',name:$('#j_name').value,
+    phone:digits($('#j_phone').value),active:$('#j_active').value==='1'
+  },saved());
+  if(id==='setForm')call('saveSettings',{
+    name:$('#t_name').value,org:$('#t_org').value,season:$('#t_season').value,
+    refDate:$('#t_ref').value,logo:$('#t_logo').value,regOpen:$('#t_open').value,publish:$('#t_publish').value
+  },function(){
+    toast('تم الحفظ');
+    F={level:'',q:'',scoreLevel:'',office:''};
+    sticky={levelId:'',teacher:''};
+    if(D.settings.logo) setLoginLogo(D.settings.logo);
+    render();
+  });
+});
+
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id==='r_nid'){t.value=digits(t.value);nidInfo();
+    if(!edit&&birth(t.value)){var v=t.value;
+      server('api',[token,'lookup',{nid:v}],function(r){
+        var f=$('#r_nid');if(!r.result||!f||f.value!==v||r.result.season===D.settings.season)return;
+        [['#r_name','name'],['#r_phone','phone'],['#r_teacher','teacher']]
+          .forEach(function(k){var x=$(k[0]);if(!x.value)x.value=r.result[k[1]]});
+        $('#nameInfo').textContent='متسابق سابق: شارك في موسم '+r.result.season+
+          ' - مستوى '+r.result.level;
+      },function(){});}
+  }
+  if(t.id==='r_name'){var n=norm(t.value);
+    var hit=n.length>5?D.contestants.filter(function(c){
+      return (!edit||c.id!==edit.id)&&(norm(c.name).indexOf(n)>=0)})[0]:null;
+    $('#nameInfo').textContent=hit?
+      'تنبيه: يوجد اسم مشابه - '+hit.name+' (رقم '+hit.seat+')':''}
+  if(t.id==='f_q'){F.q=t.value;$('#listBody').innerHTML=listTable()}
+  if(t.dataset.f){var k=t.dataset.f;
+    if(k==='j0'||k==='j1')edit.judges[k==='j0'?0:1]=t.value;
+    else edit[k]=t.value}
+  if(t.dataset.of){edit[t.dataset.of]=t.value}
+  if(t.dataset.item!==undefined){
+    edit.items[t.dataset.item][t.dataset.k]=t.dataset.k==='max'?+t.value:t.value;
+    $('#itemsSum').textContent=maxOf(edit)}
+  if(t.dataset.col!==undefined||t.hasAttribute('data-absent')){
+    var tr=t.closest('tr');tr.classList.add('dirty');dirty=true;
+    var ins=Array.prototype.slice.call(tr.querySelectorAll('[data-col]'));
+    if(t.hasAttribute('data-absent'))ins.forEach(function(x){
+      x.disabled=t.checked;if(t.checked)x.value=''});
+    var vs=ins.map(function(x){return x.value}).filter(String);
+    tr.querySelector('.tot').textContent=vs.length?sum(vs):'-';
+  }
+});
+
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.dataset.tie!==undefined)edit.tieItem=+t.dataset.tie;
+  if(t.id==='t_file'&&t.files[0])readLogo(t.files[0]);
+  if(t.id==='r_level')nidInfo();
+  if(t.id==='f_level'){F.level=t.value;$('#listBody').innerHTML=listTable()}
+  if(t.id==='f_office'){F.office=t.value;$('#listBody').innerHTML=listTable()}
+  if(t.id==='s_level'){
+    if(dirty&&!confirm('توجد درجات لم تُحفظ. هل تريد المتابعة دون حفظ؟')){
+      t.value=F.scoreLevel;return}
+    dirty=false;F.scoreLevel=t.value;render();
+  }
+});
+
+document.addEventListener('keydown',function(e){
+  var t=e.target;
+  if(t.dataset.col===undefined||['Enter','ArrowDown','ArrowUp'].indexOf(e.key)<0)return;
+  e.preventDefault();
+  var tr=t.closest('tr'), step=e.key==='ArrowUp'?'previousElementSibling':'nextElementSibling';
+  while((tr=tr[step])){
+    var x=tr.querySelector('[data-col="'+t.dataset.col+'"]');
+    if(x&&!x.disabled){x.focus();x.select();break}
+  }
+});
+
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+</script>
+</body>
+</html>
